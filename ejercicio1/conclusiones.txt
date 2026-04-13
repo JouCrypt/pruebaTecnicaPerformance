@@ -1,0 +1,63 @@
+INFORME DE RESULTADOS
+Prueba de Carga — Servicio de Autenticación (Login)
+Hallazgos, Conclusiones y Recomendaciones
+
+Fecha de ejecución: 13 de Abril, 2026
+Herramienta utilizada: Apache JMeter
+Servicio bajo prueba: POST /auth/login — https://fakestoreapi.com
+Elaborado por: Joseph Castillo
+
+1. Métricas de Rendimiento
+MÉTRICA	                                VALOR	                                                    OBSERVACIÓN
+TPS promedio	                        20.07                                               req/s	Cumple objetivo de 20 TPS
+Tiempo respuesta promedio	            483 ms	                                            Baja latencia
+Tiempo respuesta p(90)	                560 ms	                                            Excelente distribución
+Tiempo respuesta p(95)	                590 ms	                                            Muy por debajo del límite
+Tiempo respuesta máximo	               1452 ms	                                            Dentro del SLA (1.5s)
+Tasa de error	                        0.00%	                                            Sin fallos
+Requests exitosos	                    100%	                                            1,212 de 1,212
+Usuarios virtuales	                    50 threads	                                        Concurrencia estable
+
+2. Análisis del Comportamiento de la Carga
+
+• Rampa de carga controlada (incremento progresivo de usuarios).
+• Carga sostenida con throughput estable (~20 TPS).
+• Alta estabilidad sin caídas ni degradación.
+
+
+3. Distribución de Errores
+TIPO	                        CANTIDAD	                        DESCRIPCIÓN
+HTTP 2xx (200/201)	            1,212	                        Todas las respuestas exitosas
+
+TOTAL	0	0% del total de peticiones
+
+
+4. Hallazgos
+
+Positivos:
+• Cumplimiento total de requisitos (TPS, tiempo de respuesta y error rate).
+• Alta estabilidad del sistema.
+• Excelente distribución de tiempos (p95 < 600 ms).
+
+Observaciones:
+• Aunque el endpoint retorna código 201 (Created), se considera funcionalmente correcto al incluir un token válido, aunque no es estrictamente RESTful.
+
+5. Conclusiones
+
+• El sistema es estable bajo carga de 20 TPS.
+• Los tiempos de respuesta se mantienen consistentemente por debajo del umbral definido de 1.5 segundos, garantizando una buena experiencia de usuario.
+• No se detectaron cuellos de botella.
+• Buena experiencia de usuario con tiempos bajos.
+• La tasa de error fue del 0%, cumpliendo completamente con el criterio de aceptación (<3%).
+
+6. Recomendaciones
+
+Alta prioridad:
+• Probar con mayor carga para encontrar punto de degradación.
+
+Prioridad baja:
+• Evaluar uso de código 200 en lugar de 201.
+• Implementar monitoreo backend.
+
+
+
